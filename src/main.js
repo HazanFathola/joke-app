@@ -1,14 +1,26 @@
 import "./styles/main.scss";
 import { getJoke } from "./jokeApi.js";
 
+const savedJokes = [];
 const nextJokeBtnEl = document.querySelector(".current-joke__button--next");
 const currentJokeTextEl = document.querySelector(".current-joke__text");
+const saveJokeBtnEl = document.querySelector(".current-joke__button--save");
 
 nextJokeBtnEl.addEventListener("click", () => {
   loadNewJoke();
 });
 
+saveJokeBtnEl.addEventListener("click", () => {
+  saveNewJoke();
+});
 async function loadNewJoke() {
   const joke = await getJoke();
   currentJokeTextEl.textContent = joke;
+}
+
+function saveNewJoke() {
+  const newJoke = currentJokeTextEl;
+  savedJokes.push(newJoke.textContent);
+
+  console.log(savedJokes);
 }
