@@ -1,8 +1,11 @@
 import "./styles/main.scss";
 import { getJoke } from "./jokeApi.js";
-import { saveJokeToLocalStorage } from "./localeStorage.js";
+import {
+  getJokesFromLocalStorage,
+  saveJokeToLocalStorage,
+} from "./localeStorage.js";
 
-const savedJokes = [];
+const savedJokes = getJokesFromLocalStorage();
 const nextJokeBtnEl = document.querySelector(".current-joke__button--next");
 const currentJokeTextEl = document.querySelector(".current-joke__text");
 const saveJokeBtnEl = document.querySelector(".current-joke__button--save");
