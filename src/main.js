@@ -14,6 +14,9 @@ const savedJokeListEl = document.querySelector(".saved-jokes__list");
 nextJokeBtnEl.addEventListener("click", loadNewJoke);
 
 saveJokeBtnEl.addEventListener("click", saveNewJoke);
+
+renderSavedJokes();
+
 async function loadNewJoke() {
   const joke = await getJoke();
   saveJokeBtnEl.classList.remove("current-joke__button--hidden");
@@ -31,7 +34,7 @@ function saveNewJoke() {
 
 function renderSavedJokes() {
   let html = "";
-  savedJokes.forEach((joke) => {
+  savedJokes.forEach((joke, index) => {
     // hier entsteht genau EIN kompletter gespeicherter Witz
     html += `
     <div class="saved-joke">
@@ -41,6 +44,7 @@ function renderSavedJokes() {
             <button
               class="saved-joke__remove"
               type="button"
+              data-index="${index}"
               aria-label="Remove saved joke"
             >
               <svg
@@ -59,7 +63,6 @@ function renderSavedJokes() {
               </svg>
             </button>
           </div>`;
-
-    savedJokeListEl.innerHTML = html;
   });
+  savedJokeListEl.innerHTML = html;
 }
