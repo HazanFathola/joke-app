@@ -24,12 +24,15 @@ async function loadNewJoke() {
 }
 
 function saveNewJoke() {
-  const newJoke = currentJokeTextEl;
+  const newJoke = currentJokeTextEl.textContent;
+  if (savedJokes.includes(newJoke)) {
+    alert("this joke is already saved");
+  } else {
+    savedJokes.push(newJoke);
 
-  savedJokes.push(newJoke.textContent);
-
-  saveJokeToLocalStorage(savedJokes);
-  renderSavedJokes();
+    saveJokeToLocalStorage(savedJokes);
+    renderSavedJokes();
+  }
 }
 
 function renderSavedJokes() {
