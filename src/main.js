@@ -3,9 +3,9 @@ import { getJoke } from "./jokeApi.js";
 import {
   getJokesFromLocalStorage,
   saveJokeToLocalStorage,
-} from "./localeStorage.js";
+} from "./jokeStore.js";
 
-const savedJokes = getJokesFromLocalStorage();
+let savedJokes = getJokesFromLocalStorage();
 const nextJokeBtnEl = document.querySelector(".current-joke__button--next");
 const currentJokeTextEl = document.querySelector(".current-joke__text");
 const saveJokeBtnEl = document.querySelector(".current-joke__button--save");
@@ -67,5 +67,26 @@ function renderSavedJokes() {
             </button>
           </div>`;
   });
+
+  if (!html) html = "<em>No jokes saved yet.</em>";
+
   savedJokeListEl.innerHTML = html;
+
+  if (savedJokes.length > 0) {
+    const deleteJokeBtns = document.querySelectorAll(".saved-joke__remove");
+    deleteJokeBtns.forEach((btn) => {
+      btn.addEventListener("click", deleteJoke);
+    });
+  }
+}
+function deleteJoke(event) {
+  const currentIndex = Number(event.currentTarget.dataset.index);
+
+  const newJokeList = savedJokes.filter((_, index) => {
+    return index !== currentIndex;
+  });
+
+  savedJokes = newJokeList;
+  saveJokeToLocalStorage(savedJokes);
+  renderSavedJokes();
 }
